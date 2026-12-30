@@ -1,0 +1,14 @@
+30 bids, Flask client, SQLite :memory:, 17961 bytes/state
+median 79.7 ms, p95 83.9 ms
+12.50 bids/sec
+bid          n=36 gas min=56046 max=67539 total=2029545
+buy          n= 1 gas min=57588 max=57588 total=57588
+cancel       n= 1 gas min=38193 max=38193 total=38193
+deploy       n= 1 gas min=2810920 max=2810920 total=2810920
+gift         n= 3 gas min=53981 max=53993 total=161967
+list         n= 3 gas min=82882 max=99982 total=265746
+settle       n= 1 gas min=74327 max=74327 total=74327
+start        n= 1 gas min=172851 max=172851 total=172851
+tokenize     n= 1 gas min=884839 max=884839 total=884839
+Gas price (wei) [1000000000]
+Total gas 6495976

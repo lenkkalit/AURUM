@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1470" height="830" viewBox="0 0 1470 830">
+    <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0L7 3L0 6Z" fill="#32685c"/></marker></defs>
+    <rect width="100%" height="100%" fill="#f9faf7"/><g font-family="Arial, sans-serif" fill="#0c382c">
+    <text x="25" y="37" font-size="24" font-weight="bold">02   Аукцион пакета долей</text><text x="1442" y="36" text-anchor="end" fill="#946520" font-size="16">A U R U M    /    BPMN 2.0</text>
+<rect x="16" y="60" width="1438" height="150" stroke="#8cae9f" fill="none"/><rect x="16" y="60" width="40" height="150" fill="#143e34"/><text transform="translate(42 135.0) rotate(-90)" text-anchor="middle" font-size="16" fill="white">Банк</text>
+<rect x="16" y="210" width="1438" height="602" stroke="#8cae9f" fill="none"/><rect x="16" y="210" width="40" height="602" fill="#143e34"/><text transform="translate(42 511.0) rotate(-90)" text-anchor="middle" font-size="16" fill="white">Система AURUM</text>
+<g transform="translate(106 134)" stroke="#175541" fill="white"><circle r="18" stroke-width="2"/>
+</g>
+<rect x="168" y="96" width="160" height="76" rx="11" fill="#e2f0e9" stroke="#286553" stroke-width="2"/>
+<text x="248" y="130.0" text-anchor="middle" font-size="15">Задать пакет,</text>
+<text x="248" y="148.0" text-anchor="middle" font-size="15">цену, шаг и срок</text>
+<rect x="375" y="96" width="160" height="76" rx="11" fill="#e2f0e9" stroke="#286553" stroke-width="2"/>
+<text x="455" y="130.0" text-anchor="middle" font-size="15">Подтвердить</text>
+<text x="455" y="148.0" text-anchor="middle" font-size="15">открытие торгов</text>
+<rect x="375" y="287" width="160" height="76" rx="11" fill="#e2f0e9" stroke="#286553" stroke-width="2"/>
+<text x="455" y="321.0" text-anchor="middle" font-size="15">Зарезервировать</text>
+<text x="455" y="339.0" text-anchor="middle" font-size="15">доли банка</text>
+<path d="M625 299l26 26-26 26-26-26Z" fill="#fff1cd" stroke="#966b22" stroke-width="2"/>
+<g transform="translate(625 325)" stroke="#966b22" fill="none"><circle r="16"/><circle r="13"/><path d="M0-10 10-3 6 8-6 8-10-3Z"/></g>
+<g transform="translate(779 325)" stroke="#175541" fill="white"><circle r="18" stroke-width="2"/>
+<circle r="15"/>
+<rect x="-10" y="-7" width="20" height="14"/><path d="M-10-7 0 1 10-7" fill="none"/>
+</g>
+<text x="779" y="370.0" text-anchor="middle" font-size="15">Ставка покупателя</text>
+<rect x="868" y="287" width="160" height="76" rx="11" fill="#e2f0e9" stroke="#286553" stroke-width="2"/>
+<text x="948" y="321.0" text-anchor="middle" font-size="15">Проверить роль,</text>
+<text x="948" y="339.0" text-anchor="middle" font-size="15">срок, сумму и шаг</text>
+<path d="M1120 299l26 26-26 26-26-26Z" fill="#fff1cd" stroke="#966b22" stroke-width="2"/>
+<path d="M1112 317l16 16m0-16-16 16" stroke="#966b22" stroke-width="3"/>
+<text x="1120" y="282.0" text-anchor="middle" font-size="15">Ставка допустима?</text>
+<rect x="1250" y="287" width="160" height="76" rx="11" fill="#e2f0e9" stroke="#286553" stroke-width="2"/>
+<text x="1330" y="312.0" text-anchor="middle" font-size="15">Сменить лидера,</text>
+<text x="1330" y="330.0" text-anchor="middle" font-size="15">вернуть прежний</text>
+<text x="1330" y="348.0" text-anchor="middle" font-size="15">резерв</text>
+<rect x="1040" y="430" width="160" height="76" rx="11" fill="#e2f0e9" stroke="#286553" stroke-width="2"/>
+<text x="1120" y="473.0" text-anchor="middle" font-size="15">Отклонить ставку</text>
+<g transform="translate(625 593)" stroke="#175541" fill="white"><circle r="18" stroke-width="2"/>
+<circle r="15"/>
+<circle r="11"/><path d="M0-9V0L6 3" stroke-width="2"/>
+</g>
+<text x="625" y="638.0" text-anchor="middle" font-size="15">Срок истёк</text>
+<path d="M811 567l26 26-26 26-26-26Z" fill="#fff1cd" stroke="#966b22" stroke-width="2"/>
+<path d="M803 585l16 16m0-16-16 16" stroke="#966b22" stroke-width="3"/>
+<text x="811" y="550.0" text-anchor="middle" font-size="15">Есть лидер?</text>
+<rect x="970" y="555" width="160" height="76" rx="11" fill="#e2f0e9" stroke="#286553" stroke-width="2"/>
+<text x="1050" y="589.0" text-anchor="middle" font-size="15">Доли победителю,</text>
+<text x="1050" y="607.0" text-anchor="middle" font-size="15">оплата банку</text>
+<rect x="970" y="691" width="160" height="76" rx="11" fill="#e2f0e9" stroke="#286553" stroke-width="2"/>
+<text x="1050" y="734.0" text-anchor="middle" font-size="15">Вернуть доли банку</text>
+<g transform="translate(1270 593)" stroke="#175541" fill="white"><circle r="18" stroke-width="4"/>
+</g>
+<text x="1270" y="638.0" text-anchor="middle" font-size="15">Пакет продан</text>
+<g transform="translate(1270 729)" stroke="#175541" fill="white"><circle r="18" stroke-width="4"/>
+</g>
+<text x="1270" y="774.0" text-anchor="middle" font-size="15">Торги без ставок</text>
+<polyline points="124,134 168,134" stroke="#32685c" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<polyline points="328,134 375,134" stroke="#32685c" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<polyline points="455,172 455,287" stroke="#32685c" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<polyline points="535,325 599,325" stroke="#32685c" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<polyline points="651,325 761,325" stroke="#32685c" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<polyline points="797,325 868,325" stroke="#32685c" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<polyline points="1028,325 1094,325" stroke="#32685c" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<polyline points="1146,325 1250,325" stroke="#32685c" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<text x="1190" y="310.0" text-anchor="middle" font-size="15">Да</text>
+<polyline points="1330,287 1330,239 625,239 625,299" stroke="#32685c" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<polyline points="1120,351 1120,430" stroke="#32685c" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<text x="1144" y="400.0" text-anchor="middle" font-size="15">Нет</text>
+<polyline points="1040,468 698,468 698,398 638,338" stroke="#32685c" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<polyline points="625,351 625,575" stroke="#32685c" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<polyline points="643,593 785,593" stroke="#32685c" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<polyline points="837,593 970,593" stroke="#32685c" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<text x="900" y="578.0" text-anchor="middle" font-size="15">Да</text>
+<polyline points="811,619 811,729 970,729" stroke="#32685c" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<text x="840" y="675.0" text-anchor="middle" font-size="15">Нет</text>
+<polyline points="1130,593 1252,593" stroke="#32685c" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<polyline points="1130,729 1252,729" stroke="#32685c" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+</g></svg>

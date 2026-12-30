@@ -1,0 +1,256 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_auction" targetNamespace="https://aurum.local/process">
+  <bpmn:message id="Incoming" name="Ставка покупателя" />
+  <bpmn:process id="Process_auction" name="02   Аукцион пакета долей" isExecutable="false">
+    <bpmn:laneSet id="Lanes">
+      <bpmn:lane id="Lane0" name="Банк">
+        <bpmn:flowNodeRef>S</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Terms</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Open</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane1" name="Система AURUM">
+        <bpmn:flowNodeRef>Lock</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Wait</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Bid</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Check</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Valid</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Reserve</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Deny</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Time</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Winner</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Transfer</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Return</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Won</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Empty</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="S" name="">
+      <bpmn:outgoing>F0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Terms" name="Задать пакет, цену, шаг и срок">
+      <bpmn:incoming>F0</bpmn:incoming>
+      <bpmn:outgoing>F1</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Open" name="Подтвердить открытие торгов">
+      <bpmn:incoming>F1</bpmn:incoming>
+      <bpmn:outgoing>F2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Lock" name="Зарезервировать доли банка">
+      <bpmn:incoming>F2</bpmn:incoming>
+      <bpmn:outgoing>F3</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:eventBasedGateway id="Wait" name="">
+      <bpmn:incoming>F3</bpmn:incoming>
+      <bpmn:incoming>F8</bpmn:incoming>
+      <bpmn:incoming>F10</bpmn:incoming>
+      <bpmn:outgoing>F4</bpmn:outgoing>
+      <bpmn:outgoing>F11</bpmn:outgoing>
+    </bpmn:eventBasedGateway>
+    <bpmn:intermediateCatchEvent id="Bid" name="Ставка покупателя">
+      <bpmn:incoming>F4</bpmn:incoming>
+      <bpmn:outgoing>F5</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="Offer" messageRef="Incoming" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:task id="Check" name="Проверить роль, срок, сумму и шаг">
+      <bpmn:incoming>F5</bpmn:incoming>
+      <bpmn:outgoing>F6</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Valid" name="Ставка допустима?">
+      <bpmn:incoming>F6</bpmn:incoming>
+      <bpmn:outgoing>F7</bpmn:outgoing>
+      <bpmn:outgoing>F9</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Reserve" name="Сменить лидера, вернуть прежний резерв">
+      <bpmn:incoming>F7</bpmn:incoming>
+      <bpmn:outgoing>F8</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Deny" name="Отклонить ставку">
+      <bpmn:incoming>F9</bpmn:incoming>
+      <bpmn:outgoing>F10</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:intermediateCatchEvent id="Time" name="Срок истёк">
+      <bpmn:incoming>F11</bpmn:incoming>
+      <bpmn:outgoing>F12</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="Deadline" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:exclusiveGateway id="Winner" name="Есть лидер?">
+      <bpmn:incoming>F12</bpmn:incoming>
+      <bpmn:outgoing>F13</bpmn:outgoing>
+      <bpmn:outgoing>F14</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Transfer" name="Доли победителю, оплата банку">
+      <bpmn:incoming>F13</bpmn:incoming>
+      <bpmn:outgoing>F15</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Return" name="Вернуть доли банку">
+      <bpmn:incoming>F14</bpmn:incoming>
+      <bpmn:outgoing>F16</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Won" name="Пакет продан">
+      <bpmn:incoming>F15</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="Empty" name="Торги без ставок">
+      <bpmn:incoming>F16</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F0" sourceRef="S" targetRef="Terms" />
+    <bpmn:sequenceFlow id="F1" sourceRef="Terms" targetRef="Open" />
+    <bpmn:sequenceFlow id="F2" sourceRef="Open" targetRef="Lock" />
+    <bpmn:sequenceFlow id="F3" sourceRef="Lock" targetRef="Wait" />
+    <bpmn:sequenceFlow id="F4" sourceRef="Wait" targetRef="Bid" />
+    <bpmn:sequenceFlow id="F5" sourceRef="Bid" targetRef="Check" />
+    <bpmn:sequenceFlow id="F6" sourceRef="Check" targetRef="Valid" />
+    <bpmn:sequenceFlow id="F7" sourceRef="Valid" targetRef="Reserve" name="Да" />
+    <bpmn:sequenceFlow id="F8" sourceRef="Reserve" targetRef="Wait" />
+    <bpmn:sequenceFlow id="F9" sourceRef="Valid" targetRef="Deny" name="Нет" />
+    <bpmn:sequenceFlow id="F10" sourceRef="Deny" targetRef="Wait" />
+    <bpmn:sequenceFlow id="F11" sourceRef="Wait" targetRef="Time" />
+    <bpmn:sequenceFlow id="F12" sourceRef="Time" targetRef="Winner" />
+    <bpmn:sequenceFlow id="F13" sourceRef="Winner" targetRef="Transfer" name="Да" />
+    <bpmn:sequenceFlow id="F14" sourceRef="Winner" targetRef="Return" name="Нет" />
+    <bpmn:sequenceFlow id="F15" sourceRef="Transfer" targetRef="Won" />
+    <bpmn:sequenceFlow id="F16" sourceRef="Return" targetRef="Empty" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_auction">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="Process_auction">
+      <bpmndi:BPMNShape id="Lane0_di" bpmnElement="Lane0">
+        <dc:Bounds x="16" y="60" width="1438" height="150" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane1_di" bpmnElement="Lane1">
+        <dc:Bounds x="16" y="210" width="1438" height="602" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_di" bpmnElement="S">
+        <dc:Bounds x="88" y="116" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Terms_di" bpmnElement="Terms">
+        <dc:Bounds x="168" y="96" width="160" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Open_di" bpmnElement="Open">
+        <dc:Bounds x="375" y="96" width="160" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lock_di" bpmnElement="Lock">
+        <dc:Bounds x="375" y="287" width="160" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Wait_di" bpmnElement="Wait">
+        <dc:Bounds x="599" y="299" width="52" height="52" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Bid_di" bpmnElement="Bid">
+        <dc:Bounds x="761" y="307" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Check_di" bpmnElement="Check">
+        <dc:Bounds x="868" y="287" width="160" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Valid_di" bpmnElement="Valid" isMarkerVisible="true">
+        <dc:Bounds x="1094" y="299" width="52" height="52" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Reserve_di" bpmnElement="Reserve">
+        <dc:Bounds x="1250" y="287" width="160" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Deny_di" bpmnElement="Deny">
+        <dc:Bounds x="1040" y="430" width="160" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Time_di" bpmnElement="Time">
+        <dc:Bounds x="607" y="575" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Winner_di" bpmnElement="Winner" isMarkerVisible="true">
+        <dc:Bounds x="785" y="567" width="52" height="52" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Transfer_di" bpmnElement="Transfer">
+        <dc:Bounds x="970" y="555" width="160" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Return_di" bpmnElement="Return">
+        <dc:Bounds x="970" y="691" width="160" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Won_di" bpmnElement="Won">
+        <dc:Bounds x="1252" y="575" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Empty_di" bpmnElement="Empty">
+        <dc:Bounds x="1252" y="711" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="F0_di" bpmnElement="F0">
+        <di:waypoint x="124" y="134" />
+        <di:waypoint x="168" y="134" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F1_di" bpmnElement="F1">
+        <di:waypoint x="328" y="134" />
+        <di:waypoint x="375" y="134" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F2_di" bpmnElement="F2">
+        <di:waypoint x="455" y="172" />
+        <di:waypoint x="455" y="287" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F3_di" bpmnElement="F3">
+        <di:waypoint x="535" y="325" />
+        <di:waypoint x="599" y="325" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F4_di" bpmnElement="F4">
+        <di:waypoint x="651" y="325" />
+        <di:waypoint x="761" y="325" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F5_di" bpmnElement="F5">
+        <di:waypoint x="797" y="325" />
+        <di:waypoint x="868" y="325" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F6_di" bpmnElement="F6">
+        <di:waypoint x="1028" y="325" />
+        <di:waypoint x="1094" y="325" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F7_di" bpmnElement="F7">
+        <di:waypoint x="1146" y="325" />
+        <di:waypoint x="1250" y="325" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1170" y="296" width="40" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F8_di" bpmnElement="F8">
+        <di:waypoint x="1330" y="287" />
+        <di:waypoint x="1330" y="239" />
+        <di:waypoint x="625" y="239" />
+        <di:waypoint x="625" y="299" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F9_di" bpmnElement="F9">
+        <di:waypoint x="1120" y="351" />
+        <di:waypoint x="1120" y="430" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1124" y="386" width="40" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F10_di" bpmnElement="F10">
+        <di:waypoint x="1040" y="468" />
+        <di:waypoint x="698" y="468" />
+        <di:waypoint x="698" y="398" />
+        <di:waypoint x="638" y="338" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F11_di" bpmnElement="F11">
+        <di:waypoint x="625" y="351" />
+        <di:waypoint x="625" y="575" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F12_di" bpmnElement="F12">
+        <di:waypoint x="643" y="593" />
+        <di:waypoint x="785" y="593" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F13_di" bpmnElement="F13">
+        <di:waypoint x="837" y="593" />
+        <di:waypoint x="970" y="593" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="880" y="564" width="40" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F14_di" bpmnElement="F14">
+        <di:waypoint x="811" y="619" />
+        <di:waypoint x="811" y="729" />
+        <di:waypoint x="970" y="729" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="820" y="661" width="40" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F15_di" bpmnElement="F15">
+        <di:waypoint x="1130" y="593" />
+        <di:waypoint x="1252" y="593" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F16_di" bpmnElement="F16">
+        <di:waypoint x="1130" y="729" />
+        <di:waypoint x="1252" y="729" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

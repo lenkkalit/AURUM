@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="565" viewBox="0 0 1240 565">
+    <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0L7 3L0 6Z" fill="#32685c"/></marker></defs>
+    <rect width="100%" height="100%" fill="#f9faf7"/><g font-family="Arial, sans-serif" fill="#0c382c">
+    <text x="25" y="37" font-size="24" font-weight="bold">01   Выпуск токенов квартиры</text><text x="1212" y="36" text-anchor="end" fill="#946520" font-size="16">A U R U M    /    BPMN 2.0</text>
+<rect x="16" y="60" width="1208" height="150" stroke="#8cae9f" fill="none"/><rect x="16" y="60" width="40" height="150" fill="#143e34"/><text transform="translate(42 135.0) rotate(-90)" text-anchor="middle" font-size="16" fill="white">Банк</text>
+<rect x="16" y="210" width="1208" height="337" stroke="#8cae9f" fill="none"/><rect x="16" y="210" width="40" height="337" fill="#143e34"/><text transform="translate(42 378.5) rotate(-90)" text-anchor="middle" font-size="16" fill="white">Система AURUM</text>
+<g transform="translate(101 134)" stroke="#175541" fill="white"><circle r="18" stroke-width="2"/>
+</g>
+<rect x="149" y="96" width="160" height="76" rx="11" fill="#e2f0e9" stroke="#286553" stroke-width="2"/>
+<text x="229" y="130.0" text-anchor="middle" font-size="15">Проверить паспорт</text>
+<text x="229" y="148.0" text-anchor="middle" font-size="15">объекта</text>
+<rect x="361" y="96" width="160" height="76" rx="11" fill="#e2f0e9" stroke="#286553" stroke-width="2"/>
+<text x="441" y="130.0" text-anchor="middle" font-size="15">Запросить выпуск</text>
+<text x="441" y="148.0" text-anchor="middle" font-size="15">токенов</text>
+<rect x="361" y="304" width="160" height="76" rx="11" fill="#e2f0e9" stroke="#286553" stroke-width="2"/>
+<text x="441" y="338.0" text-anchor="middle" font-size="15">Проверить роль и</text>
+<text x="441" y="356.0" text-anchor="middle" font-size="15">отсутствие NFT</text>
+<path d="M610 316l26 26-26 26-26-26Z" fill="#fff1cd" stroke="#966b22" stroke-width="2"/>
+<path d="M602 334l16 16m0-16-16 16" stroke="#966b22" stroke-width="3"/>
+<text x="610" y="299.0" text-anchor="middle" font-size="15">Выпуск разрешён?</text>
+<g transform="translate(610 465)" stroke="#175541" fill="white"><circle r="18" stroke-width="4"/>
+</g>
+<text x="610" y="510.0" text-anchor="middle" font-size="15">Отказ в выпуске</text>
+<rect x="706" y="304" width="160" height="76" rx="11" fill="#e2f0e9" stroke="#286553" stroke-width="2"/>
+<text x="786" y="338.0" text-anchor="middle" font-size="15">Создать NFT с</text>
+<text x="786" y="356.0" text-anchor="middle" font-size="15">хешем паспорта</text>
+<rect x="925" y="304" width="160" height="76" rx="11" fill="#e2f0e9" stroke="#286553" stroke-width="2"/>
+<text x="1005" y="338.0" text-anchor="middle" font-size="15">Начислить банку</text>
+<text x="1005" y="356.0" text-anchor="middle" font-size="15">1 000 AUR</text>
+<rect x="925" y="96" width="160" height="76" rx="11" fill="#e2f0e9" stroke="#286553" stroke-width="2"/>
+<text x="1005" y="130.0" text-anchor="middle" font-size="15">Проверить</text>
+<text x="1005" y="148.0" text-anchor="middle" font-size="15">квитанцию</text>
+<g transform="translate(1168 134)" stroke="#175541" fill="white"><circle r="18" stroke-width="4"/>
+</g>
+<text x="1168" y="179.0" text-anchor="middle" font-size="15">Лот готов</text>
+<polyline points="119,134 149,134" stroke="#32685c" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<polyline points="309,134 361,134" stroke="#32685c" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<polyline points="441,172 441,304" stroke="#32685c" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<polyline points="521,342 584,342" stroke="#32685c" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<polyline points="610,368 610,447" stroke="#32685c" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<text x="639" y="408.0" text-anchor="middle" font-size="15">Нет</text>
+<polyline points="636,342 706,342" stroke="#32685c" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<text x="670" y="326.0" text-anchor="middle" font-size="15">Да</text>
+<polyline points="866,342 925,342" stroke="#32685c" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<polyline points="1005,304 1005,172" stroke="#32685c" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<polyline points="1085,134 1150,134" stroke="#32685c" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+</g></svg>

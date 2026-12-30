@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AURUM | Цифровой аукционный дом</title>
+  <meta name="theme-color" content="#081f1b">
+  <link rel="icon" href="/static/mark.svg">
+  <link rel="preload" href="/static/photos/0.webp" as="image">
+  <link rel="stylesheet" href="/static/fonts.css">
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <a class="brand" href="#auction"><img src="/static/mark.svg" width="46" height="46" alt="">AURUM</a>
+    <nav aria-label="Разделы">
+      <a href="#auction">Аукцион</a><a href="#market">Рынок долей</a>
+      <a href="#portfolio">Мой портфель</a><a href="#chain">Блокчейн</a>
+    </nav>
+    <div id="account"></div>
+  </div></header>
+  <div id="warning" hidden>Нет связи с локальной сетью. Повторное подключение...</div>
+  <main class="wrap" id="content"><p class="muted">Подключение к локальной сети...</p></main>
+  <footer class="wrap"><span><i class="pulse"></i> Локальная сеть Ethereum</span>
+    <span>Учебная платформа AURUM · Все расчёты условные</span>
+    <button class="link" data-do="help">Как это работает?</button>
+  </footer>
+  <dialog id="modal" aria-labelledby="modal-title"></dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

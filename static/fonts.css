@@ -1,0 +1,12 @@
+@font-face{font-family:manrope;font-weight:500;font-display:swap;src:url('fonts/manrope-latin-500-normal.woff2') format('woff2');}
+@font-face{font-family:manrope;font-weight:500;font-display:swap;src:url('fonts/manrope-cyrillic-500-normal.woff2') format('woff2');unicode-range:U+0400-052F,U+2116,U+20BD;}
+@font-face{font-family:manrope;font-weight:600;font-display:swap;src:url('fonts/manrope-latin-600-normal.woff2') format('woff2');}
+@font-face{font-family:manrope;font-weight:600;font-display:swap;src:url('fonts/manrope-cyrillic-600-normal.woff2') format('woff2');unicode-range:U+0400-052F,U+2116,U+20BD;}
+@font-face{font-family:manrope;font-weight:700;font-display:swap;src:url('fonts/manrope-latin-700-normal.woff2') format('woff2');}
+@font-face{font-family:manrope;font-weight:700;font-display:swap;src:url('fonts/manrope-cyrillic-700-normal.woff2') format('woff2');unicode-range:U+0400-052F,U+2116,U+20BD;}
+@font-face{font-family:cormorant-garamond;font-weight:500;font-display:swap;src:url('fonts/cormorant-garamond-latin-500-normal.woff2') format('woff2');}
+@font-face{font-family:cormorant-garamond;font-weight:500;font-display:swap;src:url('fonts/cormorant-garamond-cyrillic-500-normal.woff2') format('woff2');unicode-range:U+0400-052F,U+2116,U+20BD;}
+@font-face{font-family:cormorant-garamond;font-weight:600;font-display:swap;src:url('fonts/cormorant-garamond-latin-600-normal.woff2') format('woff2');}
+@font-face{font-family:cormorant-garamond;font-weight:600;font-display:swap;src:url('fonts/cormorant-garamond-cyrillic-600-normal.woff2') format('woff2');unicode-range:U+0400-052F,U+2116,U+20BD;}
+@font-face{font-family:cormorant-garamond;font-weight:700;font-display:swap;src:url('fonts/cormorant-garamond-latin-700-normal.woff2') format('woff2');}
+@font-face{font-family:cormorant-garamond;font-weight:700;font-display:swap;src:url('fonts/cormorant-garamond-cyrillic-700-normal.woff2') format('woff2');unicode-range:U+0400-052F,U+2116,U+20BD;}
